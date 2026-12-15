@@ -1,117 +1,137 @@
-// This is the module for String And String methods
+// ============================================================
+// STRING & STRING METHODS
+// ============================================================
 
-//Follow the backtick `` for printing the string , it is more convinient method
-//Although we can use ""  or ''  for printting the string
+// ------------------------------------------------------------
+// 1. TEMPLATE LITERALS (Backticks)
+// ------------------------------------------------------------
+// Backticks ` allow you to embed variables directly inside a string.
+// You can also use "" or '' for simple strings, but backticks are
+// more convenient when you want to mix variables and text.
 
 // const name = 'darshan';
 // const rollNo = '35';
 // console.log(`I am ${name} and my roll number is ${rollNo}`);
 
-//------------------------------------------
+// ------------------------------------------------------------
+// 2. STRING CONCATENATION
+// ------------------------------------------------------------
+// Joining strings using + operator or .concat() method.
 
-// String concatenation
+// const str1 = "darshan";
+// const str2 = "is cool";
+// const str3 = str1 + ' ' + str2;
 
-// const str1 ="darshan";
-// const str2 ="is cool";
-// const str3 = str1 + ' ' + str2 ;
+// console.log(str3);                  // "darshan is cool"
+// console.log(str1.concat(' ', str2)); // "darshan is cool"
 
-// console.log(str3);
-// console.log(str1.concat(' ',str2));
+// ------------------------------------------------------------
+// 3. PRIMITIVE vs OBJECT STRING
+// ------------------------------------------------------------
+// "darshan"       → primitive string (just a value)
+// new String(...) → object wrapper (has methods, behaves like an object)
+// In practice, both behave the same in most cases.
 
-//------------------------------------------
+// const myStr = "darshan";          // primitive
+// const str = new String('darshan'); // object wrapper
 
+// console.log(str); // [String: 'darshan']
 
-// Another way to declare a string
+// Access individual characters by index (0-based):
+// console.log(str[3]);     // 's'
+// console.log(str.charAt(2)); // 'r'
 
-//const myStr ="darshan"//premitive string
-
-// const str = new String('darshan');//object String
-// it creates the string in form of object , although normal declaration also followsthe same procedure
-
-// we can acces individual element in using respective index
-// console.log(str); // => [String: 'darshan']
-
-// to access the char at particular index
-// console.log(str[3]); 
-// console.log(str5.charAt(2)); 
-
-
-
-//---------------------------------------------
-
+// ------------------------------------------------------------
+// 4. CASE CONVERSION
+// ------------------------------------------------------------
 let str5 = "darshan";
-const str6 ="is-COOL";
+const str6 = "is-COOL";
 
+// .toUpperCase() → converts all chars to uppercase
+// console.log(str5.toUpperCase()); // "DARSHAN"
 
-// for Uppercase & Lowercase
-// console.log(str5.toUpperCase());
-// console.log(str6.toLowerCase());
+// .toLowerCase() → converts all chars to lowercase
+// console.log(str6.toLowerCase()); // "is-cool"
 
+// ------------------------------------------------------------
+// 5. FINDING CHARACTERS
+// ------------------------------------------------------------
+// .indexOf(char) → returns the first index where char is found (-1 if not found)
+// console.log(str5.indexOf('s')); // 3
 
-//tells index of particular char
-// console.log(str5.indexOf('s'));
+// ------------------------------------------------------------
+// 6. PROTOTYPE ACCESS
+// ------------------------------------------------------------
+// Prototype: the shared object that holds all the methods and properties 
+// for a type of value; every instance borrows from it instead of copying   
+// .__proto__ → gives access to the prototype object (where methods are stored)
+// console.log(str5.__proto__); // String.prototype
 
+// ------------------------------------------------------------
+// 7. STRING LENGTH
+// ------------------------------------------------------------
+// .length → number of characters in the string
+// console.log(str5.length); // 7
 
-//provides access to the prototype of an object.
-// console.log(str5.__proto__);
+// ------------------------------------------------------------
+// 8. SUBSTRING & SLICE
+// ------------------------------------------------------------
+// .substring(start, end) → returns chars from start to end-1
+//   - Both indices must be positive
+//   - If start > end, it swaps them to start<end
+// console.log(str5.substring(2, 5)); // "rsh" (index 5 is excluded)
+// "darshan".substring(-2, 5); // "darsh" (negative -2 becomes 0)
+// "darshan".substring(5, 2);  // "rsh"   (swaps to substring(2,5))  
 
+// .slice(start, end) → same idea, but also supports negative indices
+//   - Negative index counts from the end
+// const str = 'The quick brown fox jumps over the lazy dog.';
+// console.log(str.slice(31));      // "the lazy dog."
+// console.log(str.slice(4, 9));    // "quick" (index 9 is excluded)
+// console.log(str.slice(-4));      // "dog." (from end)
+// console.log(str.slice(-9, -5));  // "lazy"
 
-//gives length of the string
-// console.log(str5.length);
+// ------------------------------------------------------------
+// 9. SPLIT
+// ------------------------------------------------------------
+// .split(separator) → breaks string into an array of parts
+// const strName = "dar-sh-an";
+// console.log(strName.split('-')); // ['dar', 'sh', 'an']
 
+// ------------------------------------------------------------
+// 10. REPLACE
+// ------------------------------------------------------------
+// .replace(old, new) → replaces ONLY the first occurrence
+// .replaceAll(old, new) → replaces ALL occurrences
+// console.log(strName.replace('-', '*'));      // "dar*sh-an"
+// console.log(strName.replaceAll('-', '*'));   // "dar*sh*an"
 
-//substring
-// console.log(str5.substring(2,5)); // 5th index is excluded
+// ------------------------------------------------------------
+// 11. REPEAT
+// ------------------------------------------------------------
+// .repeat(n) → repeats the string n times
+// console.log(strName.repeat(3)); // "dar-sh-andar-sh-andar-sh-an"
 
+// ------------------------------------------------------------
+// 12. OBJECT STRING → PRIMITIVE
+// ------------------------------------------------------------
+// .toString() → converts a String object back to a primitive string
+// const strObj = new String('darshan');
+// console.log(strObj);            // [String: 'darshan']
+// console.log(strObj.toString()); // "darshan"
 
-//slice
-//const str = 'The quick brown fox jumps over the lazy dog.';
+// ------------------------------------------------------------
+// 13. TRIM
+// ------------------------------------------------------------
+// .trim() → removes whitespace from both ends (left & right)
+// const myStr1 = "     darshan      ";
+// console.log(myStr1.trim()); // "darshan"
 
-//console.log(str.slice(31));
-// Expected output: "the lazy dog."
-
-//console.log(str.slice(4, 9)); //9th is excluded
-// Expected output: "quick brown fox"
-
-//console.log(str.slice(-4)); //form end
-// Expected output: "dog."
-
-// console.log(str.slice(-9, -5));
-// Expected output: "lazy"
-
-//.split
-// const strName= "dar-sh-an ";
-// console.log(strName.split('-')); // => [ 'dar', 'sh', 'an' ]
-
-//replace first occurrence
-// console.log(strName.replace('-',"*"));
-//replaceAll
-// console.log(strName.replaceAll('-',"*"));
-
-//repeat
-// console.log(strName.repeat(3));
-
-
-
-
-
-//convert obj string to premitive string
-// const strObj =new String('darshan');
-
-// console.log(strObj); //[String: 'darshan']
-// console.log(strObj.toString()); //darshan
-
-
-
-
-//trim()
-
-// const myStr1 ="     darshan      ";
-// console.log(myStr1.trim()); //removes extra right and left whitespaces
-
-
-//includes -->checks given text present or not
-// const url = "https://hitesh.com/hitesh%20choudhary"
-
-// console.log(url.replace('%20', '-'))
-// console.log(url.includes('sundar'))
+// ------------------------------------------------------------
+// 14. INCLUDES
+// ------------------------------------------------------------
+// .includes(text) → returns true if the string contains the given text
+// const url = "https://hitesh.com/hitesh%20choudhary";
+// console.log(url.replace('%20', '-'));    // "https://hitesh.com/hitesh-choudhary"
+// console.log(url.includes('hitesh'));     // true
+// console.log(url.includes('sundar'));     // false   
