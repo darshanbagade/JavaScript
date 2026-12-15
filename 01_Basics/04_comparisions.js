@@ -6,22 +6,23 @@
 //---------Coercion-----------
 /*
 Definition:
-Coercion is the process of converting a value from one data type to another, 
-either automatically (implicit) or manually (explicit).
+Coercion is the process of converting a value from one data type to another.
+Strictly, "coercion" refers only to the implicit (automatic) conversion done
+by the JS engine. The explicit (manual) conversion is called type casting.
 
 Implicit Coercion:
 Happens automatically during operations involving different data types.
 Example:
-console.log("5" + 2); // "52" (number 2 is converted to a string)
-console.log("5" - 2); // 3 (string "5" is converted to a number)
+console.log("5" + 2); // "52" (number 2 is coerced to a string)
+console.log("5" - 2); // 3    (string "5" is coerced to a number)
 
-Explicit Coercion:
-Happens when you manually convert a value using functions or operators.
+Type Casting (Explicit Conversion):
+Happens when you manually convert a value using built-in functions or operators.
 Example:
-console.log(Number("5")); // 5 (string to number)
-console.log(String(5));   // "5" (number to string)
-
-*/
+console.log(Number("5")); // 5  (string → number)
+console.log(String(5));   // "5" (number → string)
+console.log(Boolean(0));  // false (number → boolean)
+*/   
 
 
 
@@ -41,6 +42,6 @@ console.log(String(5));   // "5" (number to string)
 //equality  == ,and comparision operators(< , > , >= , <=) both have different meaning
 
 
-//console.log("2" == 2);  // only checks the value
-//console.log("2" === 2); //checks value + datatype
+//console.log("2" == 2);  // only checks the value //true
+//console.log("2" === 2); //checks value + datatype //false
 
