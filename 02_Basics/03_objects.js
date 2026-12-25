@@ -1,87 +1,167 @@
-//objects
 
-//singleton:
-//if object is made by constructor ,(it is only single object)
-// Object.create
+// Objects in JavaScript
+
+// Objects store data in the form of key-value pairs.
+
+// Object creation using constructor
 // const obj = new Object();
 
+// Object creation using Object.create()
+// const obj = Object.create(null);
 
-// object literals: not singleton, and it can create multiple instances of the object
-
+// Object creation using object literal
 // const JsUser = {
-//     name : "darshan", // 'name' is a key and "darshan" is a value
-//     age : 19,
-//     location : 'nagpur',
+//     name: "darshan", // name is a key and "darshan" is a value
+//     age: 19,
+//     location: "nagpur",
 //     isLoggedIn: false,
 //     lastLoginDays: ["Monday", "Saturday"]
-// }
-
-// -------1.accessing the values inside the object--------
-// console.log(JsUser.name);
-// console.log(JsUser["name"]);
-
-
-
-
-//-------2 . accessing key value using [""]-------
-// const myUser ={
-//     "full name": "darshan bagade", 
-//     // here I used space in key value, it will not accessed by (.)dot operator
-//     // it will only accessed by using JsUser["full name"]
-
-// }
-
-// console.log(JsUser["full name"]);// accessing the  "full name"
-
-
-
-
-
-
-//------3. accessing the symbol in objects------
-// const mySym = Symbol("abc");
-// const userData = {
-//     [mySym]: "symm"  //we have to write the symbols key inside [] sqr braces 
-// }
-// console.log(userData[mySym]);// access symbols inside the objects using [] sqr. braces
-
-
+// };
 
 //-------------------------------------------------
 
-/*
- if we have to fix value of the key, means it will not change
-  when it is manupulated 
-*/
-const myObj= {
-    name : "darshan",
-    email: "darshan@github.com"
-}
+// 1. Accessing values inside an object
 
-console.log(myObj.email); //darshan@github.com
+// console.log(JsUser.name);    // darshan
+// console.log(JsUser["name"]); // darshan
+
+//-------------------------------------------------
+
+// 2. Accessing keys containing spaces
+
+// const myUser = {
+//     "full name": "darshan bagade"
+// };
+
+// Keys containing spaces cannot be accessed using the dot operator.
+// They must be accessed using square brackets.
+
+// console.log(myUser["full name"]); // darshan bagade
+
+//-------------------------------------------------
+
+// 3. Using Symbol as an object key
+
+// const mySym = Symbol("abc");
+
+// const userData = {
+//     [mySym]: "symm"
+// };
+
+// To use a Symbol as an object key, enclose it in square brackets.
+// Symbol keys are also accessed using square brackets.
+
+// console.log(userData[mySym]); // symm
+
+//-------------------------------------------------
+
+// 4. Object.freeze()
+
+// Object.freeze() prevents adding, deleting or modifying
+// the top-level properties of an object.
+
+const myObj = {
+    name: "darshan",
+    email: "darshan@github.com"
+};
+
+console.log(myObj.email); // darshan@github.com
 
 Object.freeze(myObj);
+
 myObj.email = "darshan@google.com";
 
-// the original email value will not change, bcoz it is fixed
-console.log(myObj.email); //darshan@github.com
+// The original email value will not change.
+console.log(myObj.email); // darshan@github.com
 
+// Note: Object.freeze() is shallow.
+// Nested objects can still be modified.
+// Modifying a frozen property throws an error in strict mode.
 
 //-------------------------------------------------
 
+// 5. Object methods and 'this' keyword
 
-/*
- if we have to insert new function and 
-we have to use the key value of same object inside that function then
-we use 'this' key word ,it refers to  the current object 
-*/
-const Obj ={
-    name : "darshan",
-    age: 19
+// A function inside an object is called a method.
+// The 'this' keyword is used to access properties of the object
+// when the function is called as its method.
+
+const Obj = {
+    name: "darshan",
+    age: 21
+};
+
+Obj.greeting = function () {
+    console.log(`Hello ${this.name}, you are ${this.age} years old.`);
+};
+
+Obj.greeting(); // Hello darshan, you are 21 years old.
+
+
+//====================================================================
+// Singleton Object:
+// Singleton is a design pattern that ensures only one instance
+// of a class exists and returns the same instance whenever
+// a new object is requested.
+
+
+//-------------------------------------------------
+// 1. Singleton using constructor
+
+class Singleton {
+    static instance;
+
+    constructor() {
+        // If an instance already exists, return it.
+        if (Singleton.instance) {
+            return Singleton.instance;
+        }
+
+        // Otherwise, create and store the first instance.
+        Singleton.instance = this;
+        this.name = "Darshan";
+    }
 }
 
-Obj.greeting = function(){
-    console.log(`Hello ${this.name} , you are ${this.age} years old.`);   
-}
+const obj1 = new Singleton();
+const obj2 = new Singleton();
 
-Obj.greeting();// calling function
+console.log(obj1 === obj2); // true
+
+obj1.name = "Rahul";
+
+console.log(obj2.name); // Rahul
+
+// Both objects share the same memory reference.
+
+//-------------------------------------------------
+
+// 2. Simple singleton using object literal
+
+const singleton = {
+    name: "Darshan"
+};
+
+const user1 = singleton;
+const user2 = singleton;
+
+console.log(user1 === user2); // true
+
+user1.name = "Rahul";
+
+console.log(user2.name); // Rahul
+
+//-------------------------------------------------
+
+// Important interview points:
+
+// Creating an object using new Object() or Object.create()
+// does not automatically make it a singleton.
+
+// Singleton ensures a single shared instance.
+
+// Common use cases:
+// 1. Database connection manager
+// 2. Application configuration
+// 3. Logger
+// 4. Cache manager
