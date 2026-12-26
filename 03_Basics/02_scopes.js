@@ -205,3 +205,12 @@ const val3 = 30;
 // 8. Function declarations can be called before definition.
 // 9. Function expressions stored using let or const
 //    cannot be called before initialization.
+/*
+Hoisting and Temporal Dead Zone (TDZ):**
+  - `var`, `let` and `const` are all hoisted.
+  - During the memory creation phase, `var` is initialized with `undefined`.
+  - `let` and `const` remain uninitialized until their declaration is executed.
+  - This period is called the Temporal Dead Zone (TDZ).
+  - Accessing `var` before its declaration returns `undefined`.
+  - Accessing `let` or `const` before initialization throws a `ReferenceError`.
+*/
