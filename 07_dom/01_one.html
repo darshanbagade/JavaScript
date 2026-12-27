@@ -167,14 +167,44 @@
 
 
 
-<!--
-How to add the content
-- We will be using textContent, innerHTML, innerText
-- InnerContent vs InnerText: InnerText will give the text which is visible, but InnerContent will give the text which is hidden as well.
-- innerHTML will give the complete html value
-- In real time, we will be using other query selector, like querySelector, querySelectorAll etc
 
+<!--
+How to access and modify content in DOM:
+
+- innerText: Returns only the visible text of an element.
+
+- textContent: Returns all text inside an element,
+  including hidden text.
+
+- innerHTML: Returns the HTML markup inside an element,
+  including HTML tags and text.
+
+- We can also use these properties to modify the content
+  of an element.
+
+- In real-world applications, we commonly use
+  querySelector() and querySelectorAll() to select elements.
+
+- querySelector(): Returns the first matching element.
+
+- querySelectorAll(): Returns a static NodeList of all
+  matching elements.
+
+Ex:
+    <h1 id="title">Hello <span style="display: none;">Darshan</span></h1>
+    
+    const title = document.querySelector("#title");
+    
+    console.log(title.innerText);
+    // Hello
+    
+    console.log(title.textContent);
+    // Hello Darshan
+    
+    console.log(title.innerHTML);
+    // Hello <span style="display: none;">Darshan</span>
 -->
+
 
 
 
