@@ -1,57 +1,100 @@
-//for in : used to iterate over the properties of an object
-//it gives the keys of the object
 
-const myObj= {
-    js: "javscript",
+// for...in loop
+
+// The for...in loop is used to iterate over the enumerable
+// properties of an object.
+// It returns the keys of the object.
+
+//-------------------------------------------------
+
+// 1. Accessing object keys
+
+const myObj = {
+    js: "javascript",
     py: "python",
     cpp: "c++",
     rb: "ruby"
-}
+};
 
-// for(const key in myObj){
+// for (const key in myObj) {
 //     console.log(key);
 // }
 
-//  js
-//  py
-//  cpp
-//  rb
+/*
+js
+py
+cpp
+rb
+*/
 
+//-------------------------------------------------
 
-//for accesing the values using for in loop
-for(const key in myObj){
-//    console.log(key, ':- ', myObj[key]);
+// 2. Accessing object keys and values
+
+// We can access the values using objectName[key].
+
+for (const key in myObj) {
+    // console.log(key, ":", myObj[key]);
 }
-// js :-  javscript
-// py :-  python
-// cpp :-  c++
-// rb :-  ruby
 
+/*
+js : javascript
+py : python
+cpp : c++
+rb : ruby
+*/
 
+//-------------------------------------------------
 
-//for in on array
-const arr = ["js","py","java","cpp"];
+// 3. Using for...in on arrays
 
-for(const index in arr){
-//    console.log(index , ":" , arr[index]);
+// The for...in loop returns array indexes as strings.
+// We can access the values using arrayName[index].
+
+const arr = ["js", "py", "java", "cpp"];
+
+for (const index in arr) {
+    // console.log(index, ":", arr[index]);
 }
-// 0 : js
-// 1 : py
-// 2 : java
-// 3 : cpp
 
+/*
+0 : js
+1 : py
+2 : java
+3 : cpp
+*/
 
+// Using for...of is preferred for iterating over array values.
 
+//-------------------------------------------------
 
-//for in is not applicable for map 
-//because map is not iterable
-const map = new Map()
-map.set('IN', "India")
-map.set('USA', "United States of America")
-map.set('Fr', "France")
-map.set('IN', "India")
+// 4. Using for...in on Map
 
-for(const key in map){
-//    console.log(key);
+const map = new Map();
+
+map.set("IN", "India");
+map.set("USA", "United States of America");
+map.set("Fr", "France");
+map.set("IN", "India");
+
+for (const key in map) {
+    // console.log(key);
 }
-//don't give any output
+
+// No output, even if console.log() is uncommented.
+
+// Map is iterable, but its entries are not enumerable
+// object properties.
+
+// Therefore, for...in cannot iterate over Map entries.
+// We use for...of instead.
+
+//-------------------------------------------------
+
+// Important interview points:
+
+// for...in returns enumerable string property keys,
+// including inherited enumerable properties.
+
+// for...in --> Used mainly for objects (keys).
+// for...of --> Used mainly for iterables (values).
