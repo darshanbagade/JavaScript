@@ -55,6 +55,9 @@
 
     xhr.onreadystatechange = function(){
         if(xhr.readyState === 4){
+            //this refers to the xhr object 
+            //responseText is a built-in property of the XMLHttpRequest object. 
+            //It contains the response received from the server as a string.
             const data = JSON.parse(this.responseText);
             console.log(data);
             myimg.src = `${data.avatar_url}`;
